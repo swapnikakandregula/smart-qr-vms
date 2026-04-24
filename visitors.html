@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>All Visitors</title></head>
+<body>
+    <h2>Visitor Records</h2>
+    <table border="1">
+        <tr>
+            <th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>QR Code</th><th>Check-In Time</th>
+        </tr>
+        {% for v in visitors %}
+        <tr>
+            <td>{{ v[0] }}</td>
+            <td>{{ v[1] }}</td>
+            <td>{{ v[2] }}</td>
+            <td>{{ v[3] }}</td>
+            <td><img src="/static/qrcodes/{{ v[4] }}" width="50"></td>
+            <td>{{ v[5] if v[5] else "Not Checked In" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
